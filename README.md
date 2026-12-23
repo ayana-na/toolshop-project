@@ -14,6 +14,10 @@ pip install -r requirements.txt
 
 On Windows activate with `.venv\Scripts\activate`. Selenium Manager handles drivers. The shared demo login is the default; override with `TOOLSHOP_EMAIL` and `TOOLSHOP_PASSWORD` if needed.
 
+## Test environment
+
+The public demo may show a Cloudflare verification page on GitHub-hosted runners. If it does, the browser tests cannot reach Toolshop. Use an authorized local or test deployment instead and set `TOOLSHOP_BASE_URL` to its URL. For CI, the instance must be reachable from the runner. The default is the public demo.
+
 ## Run
 
 ```bash
