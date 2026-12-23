@@ -21,6 +21,8 @@ class BasePage:
 
     def open(self, path=''):
         self.driver.get(BASE_URL + path)
+        if 'just a moment' in self.driver.title.lower():
+            raise RuntimeError('Cloudflare verification blocked Toolshop. Use an authorized test instance via TOOLSHOP_BASE_URL.')
 
     def visible(self, locator):
         return self.retry(lambda: self.wait.until(EC.visibility_of_element_located(locator)))
