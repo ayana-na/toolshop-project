@@ -1,0 +1,101 @@
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import Select
+from selenium.webdriver.support import expected_conditions as EC
+from pages.base import BasePage
+
+
+def test_id(value):
+    return (By.CSS_SELECTOR, f'[data-test="{value}"]')
+
+
+class LoginPage(BasePage):
+    email = test_id('email')
+    password = test_id('password')
+    submit = test_id('login-submit')
+    error = test_id('login-error')
+
+    def visit(self):
+        self.open('/auth/login')
+
+    def login(self, email, password):
+        self.type(self.email, email)
+        self.type(self.password, password)
+        self.click(self.submit)
+
+
+class CatalogPage(BasePage):
+    cards = test_id('product-card')
+    names = test_id('product-name')
+    search = test_id('search-query')
+    search_button = test_id('search-submit')
+    sort = test_id('sort')
+    first_link = (By.CSS_SELECTOR, '[data-test="product-name"]')
+
+    def visit(self):
+        self.open('/category/all')
+
+    def products(self):
+        return [e.text for e in self.elements(self.names)]
+
+    def search_for(self, term):
+        self.type(self.search, term)
+        self.click(self.search_button)
+        self.url_contains('search')
+
+    def sort_by(self, value):
+        self.retry(lambda: Select(self.visible(self.sort)).select_by_value(value))
+
+    def open_first(self):
+        self.click(self.first_link)
+        self.url_contains('/product/')
+
+
+class ProductPage(BasePage):
+    name = test_id('product-name')
+    price = test_id('product-price')
+    add = test_id('add-to-cart')
+    quantity = test_id('quantity')
+
+    def add_to_cart(self):
+        self.click(self.add)
+
+
+class CartPage(BasePage):
+    cart_link = test_id('nav-cart')
+    items = test_id('cart-item')
+    total = test_id('cart-total')
+    quantity = test_id('product-quantity')
+    checkout = test_id('proceed-1')
+
+    def visit(self):
+        self.click(self.cart_link)
+        self.url_contains('/checkout')
+
+    def change_quantity(self, value):
+        self.type(self.quantity, str(value))
+        self.visible(self.quantity).send_keys('\t')
+
+    def next(self):
+        self.click(self.checkout)
+
+
+class CheckoutPage(BasePage):
+    country = test_id('country')
+    state = test_id('state')
+    postal = test_id('postal_code')
+    address = test_id('address')
+    city = test_id('city')
+    next_details = test_id('proceed-2')
+    payment = test_id('payment-method')
+    confirm = test_id('finish')
+    success = test_id('order-confirmation')
+
+    def fill_details(self, data):
+        for locator, key in [(self.country, 'country'), (self.state, 'state'),
+                             (self.postal, 'postal'), (self.address, 'address'), (self.city, 'city')]:
+            self.type(locator, data[key])
+        self.click(self.next_details)
+
+    def pay(self):
+        self.retry(lambda: Select(self.visible(self.payment)).select_by_visible_text('Bank Transfer'))
+        self.click(self.confirm)
