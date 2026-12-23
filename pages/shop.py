@@ -62,7 +62,7 @@ class ProductPage(BasePage):
 
 class CartPage(BasePage):
     cart_link = test_id('nav-cart')
-    items = test_id('cart-item')
+    items = test_id('product-title')
     total = test_id('cart-total')
     quantity = test_id('product-quantity')
     checkout = test_id('proceed-1')
@@ -83,15 +83,16 @@ class CheckoutPage(BasePage):
     country = test_id('country')
     state = test_id('state')
     postal = test_id('postal_code')
-    address = test_id('address')
+    address = test_id('street')
     city = test_id('city')
-    next_details = test_id('proceed-2')
+    next_details = test_id('proceed-3')
     payment = test_id('payment-method')
     confirm = test_id('finish')
-    success = test_id('order-confirmation')
+    success = test_id('payment-success-message')
 
     def fill_details(self, data):
-        for locator, key in [(self.country, 'country'), (self.state, 'state'),
+        self.retry(lambda: Select(self.visible(self.country)).select_by_value('US'))
+        for locator, key in [ (self.state, 'state'),
                              (self.postal, 'postal'), (self.address, 'address'), (self.city, 'city')]:
             self.type(locator, data[key])
         self.click(self.next_details)
