@@ -70,7 +70,7 @@ def pytest_runtest_makereport(item, call):
     outcome = yield
     report = outcome.get_result()
     browser = item.funcargs.get('driver')
-    if report.when == 'call' and report.failed and browser:
+    if report.when in ('setup', 'call') and report.failed and browser:
         import base64
         folder = Path('reports/screenshots')
         folder.mkdir(parents=True, exist_ok=True)
