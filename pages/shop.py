@@ -85,6 +85,7 @@ class CheckoutPage(BasePage):
     postal = test_id('postal_code')
     address = test_id('street')
     city = test_id('city')
+    house = test_id('house_number')
     next_details = test_id('proceed-3')
     payment = test_id('payment-method')
     confirm = test_id('finish')
@@ -95,6 +96,7 @@ class CheckoutPage(BasePage):
         for locator, key in [ (self.state, 'state'),
                              (self.postal, 'postal'), (self.address, 'address'), (self.city, 'city')]:
             self.type(locator, data[key])
+        self.type(self.house, '123')
         self.click(self.next_details)
 
     def pay(self):
