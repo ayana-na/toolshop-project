@@ -77,6 +77,7 @@ def pytest_runtest_makereport(item, call):
         name = item.nodeid.replace('/', '_').replace('::', '_').replace('[', '_').replace(']', '')
         path = folder / f'{name}.png'
         try:
+            path.with_suffix('.txt').write_text(f'URL: {browser.current_url}\nTitle: {browser.title}\n{browser.page_source[:12000]}', encoding='utf-8')
             browser.save_screenshot(str(path))
             from pytest_html import extras
             report.extras = getattr(report, 'extras', []) + [extras.image(base64.b64encode(path.read_bytes()).decode())]
