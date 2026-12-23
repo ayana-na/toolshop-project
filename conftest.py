@@ -7,7 +7,7 @@ from pages.shop import LoginPage, CatalogPage, ProductPage, CartPage, CheckoutPa
 
 
 def pytest_addoption(parser):
-    parser.addoption('--browser', choices=['chrome', 'firefox'], default='chrome')
+    parser.addoption('--browser', choices=['chrome', 'firefox', 'edge'], default='chrome')
     parser.addoption('--headless', action='store_true')
 
 
