@@ -1,0 +1,1 @@
+{"invalid_login": [["invalid@example.com", "wrongpass"], ["customer@practicesoftwaretesting.com", "wrongpass"], ["invalid@example.com", "welcome01"]], "search": ["hammer", "pliers"], "checkout": {"country": "USA", "state": "California", "postal": "90210", "address": "123 Practice Street", "city": "Los Angeles"}}
