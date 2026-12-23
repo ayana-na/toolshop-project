@@ -32,7 +32,7 @@ class CatalogPage(BasePage):
     first_link = (By.CSS_SELECTOR, '[data-test="product-name"]')
 
     def visit(self):
-        self.open('/category/all')
+        self.open('/')
 
     def products(self):
         return [e.text for e in self.elements(self.names)]
@@ -40,7 +40,7 @@ class CatalogPage(BasePage):
     def search_for(self, term):
         self.type(self.search, term)
         self.click(self.search_button)
-        self.url_contains('search')
+        self.visible((By.CSS_SELECTOR, '[data-test="search_completed"]'))
 
     def sort_by(self, value):
         self.retry(lambda: Select(self.visible(self.sort)).select_by_value(value))
