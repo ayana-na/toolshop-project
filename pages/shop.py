@@ -52,7 +52,7 @@ class CatalogPage(BasePage):
 
 class ProductPage(BasePage):
     name = test_id('product-name')
-    price = test_id('product-price')
+    price = test_id('unit-price')
     add = test_id('add-to-cart')
     quantity = test_id('quantity')
 
