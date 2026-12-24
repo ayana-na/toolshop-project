@@ -4,7 +4,7 @@ Selenium and pytest framework for the Practice Software Testing Toolshop.
 
 ## Setup
 
-Install Python 3.12 and Chrome or Firefox.
+Install Python 3.12 and Chrome, Firefox or Microsoft Edge.
 
 ```bash
 python -m venv .venv
@@ -25,7 +25,7 @@ pytest -m smoke --headless -n 2 --html=reports/report.html --self-contained-html
 pytest -m regression --browser firefox --headless -n 2
 ```
 
-Use `--browser chrome` or `--browser firefox`. Logs are in `logs/`; failed test screenshots are saved under `reports/screenshots/`. CI runs smoke tests on both browsers.
+For Microsoft Edge, run `pytest -m smoke --browser edge`. Use `--browser chrome` or `--browser firefox` for the other browsers. Logs are in `logs/`; failed test screenshots are saved under `reports/screenshots/`. CI runs smoke tests on both browsers.
 
 ## Layout
 
