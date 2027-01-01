@@ -90,7 +90,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - run: pytest --browser ${{ matrix.browser }} --headless -n 2 --html=reports/report.html --self-contained-html --junitxml=reports/junit.xml
+      - run: pytest --browser ${{ matrix.browser }} --headless -n 0 --html=reports/report.html --self-contained-html --junitxml=reports/junit.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with:
