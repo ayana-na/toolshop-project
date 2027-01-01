@@ -45,6 +45,20 @@ class BasePage:
             element.send_keys(value)
         self.retry(action)
 
+    def select(self, locator, value):
+        from selenium.webdriver.support.ui import Select
+        def action():
+            self.log.info('Select %s in %s', value, locator)
+            Select(self.visible(locator)).select_by_value(value)
+        self.retry(action)
+
+    def tab(self, locator):
+        from selenium.webdriver.common.keys import Keys
+        def action():
+            self.log.info('Press Tab in %s', locator)
+            self.visible(locator).send_keys(Keys.TAB)
+        self.retry(action)
+
     def text(self, locator):
         return self.retry(lambda: self.visible(locator).text)
 
