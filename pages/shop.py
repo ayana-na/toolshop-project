@@ -43,7 +43,7 @@ class CatalogPage(BasePage):
         self.visible((By.CSS_SELECTOR, '[data-test="search_completed"]'))
 
     def sort_by(self, value):
-        self.retry(lambda: Select(self.visible(self.sort)).select_by_value(value))
+        self.select(self.sort, value)
 
     def selected_sort(self):
         return self.retry(lambda: Select(self.visible(self.sort)).first_selected_option.get_attribute('value'))
@@ -88,7 +88,7 @@ class CartPage(BasePage):
 
     def change_quantity(self, value):
         self.type(self.quantity, str(value))
-        self.visible(self.quantity).send_keys('\t')
+        self.tab(self.quantity)
 
     def next(self):
         self.click(self.checkout)
@@ -110,7 +110,7 @@ class CheckoutPage(BasePage):
 
     def fill_details(self, data):
         self.click(self.proceed_login)
-        self.retry(lambda: Select(self.visible(self.country)).select_by_value('US'))
+        self.select(self.country, 'US')
         for locator, key in [ (self.state, 'state'),
                              (self.postal, 'postal'), (self.address, 'address'), (self.city, 'city')]:
             self.type(locator, data[key])
@@ -118,7 +118,7 @@ class CheckoutPage(BasePage):
         self.click(self.next_details)
 
     def pay(self):
-        self.retry(lambda: Select(self.visible(self.payment)).select_by_value('cash-on-delivery'))
+        self.select(self.payment, 'cash-on-delivery')
         self.click(self.confirm)
         self.visible(self.success)
         self.click(self.confirm)
