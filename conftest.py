@@ -60,6 +60,7 @@ def logged_in(login):
 def cart_with_item(catalog, product, cart):
     catalog.visit()
     catalog.open_first()
+    cart.unit_price = product.text(product.price)
     product.add_to_cart()
     cart.visit()
     return cart
