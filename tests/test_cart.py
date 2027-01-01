@@ -17,7 +17,7 @@ def test_add_to_cart(cart_with_item):
 @pytest.mark.p2
 def test_cart_total(cart_with_item):
     cart = cart_with_item
-    assert amount(cart.text(cart.total)) > 0
+    assert amount(cart.text(cart.total)) == amount(cart.unit_price)
 
 
 @pytest.mark.regression
