@@ -53,3 +53,11 @@ AI helped review the checkout flow, catalog assertions and CI browser matrix. Th
 Run `pytest -m api` for REST API checks. Set `TOOLSHOP_API_URL` to the API root (CI uses http://localhost:8091). The default is the public API. Full regression includes API checks.
 
 See [Test strategy](TEST_STRATEGY.md) and [Bug tracking](BUG_REPORTS.md). No confirmed product bugs are claimed. The CI run and downloadable reports provide execution evidence.
+
+## CI execution evidence
+
+[Successful GitHub Actions run #47](https://github.com/ayana-na/toolshop-project/actions/runs/53153903810) completed in 2m 30s with four successful jobs and four artifacts.
+
+![CI result summary](docs/ci-summary.svg)
+
+The graphic is a summary of the run, not a screenshot. Open the run to view the original job logs and download the HTML and JUnit reports.
