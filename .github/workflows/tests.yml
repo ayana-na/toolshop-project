@@ -1,4 +1,4 @@
-name: Toolshop smoke
+name: Toolshop tests
 on:
   push:
   pull_request:
@@ -10,8 +10,34 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chrome, firefox]
+    env:
+      TOOLSHOP_BASE_URL: http://localhost:4200
+      SPRINT: sprint5
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: testsmith-io/practice-software-testing
+          path: .toolshop
+      - name: Start Toolshop
+        working-directory: .toolshop
+        run: |
+          docker compose -f docker-compose.prod.yml up -d mariadb laravel-api web angular-ui
+          for i in $(seq 1 60); do
+            if docker compose -f docker-compose.prod.yml exec -T laravel-api php artisan migrate:fresh --seed --force; then
+              break
+            fi
+            if [ "$i" -eq 60 ]; then exit 1; fi
+            sleep 5
+          done
+          for i in $(seq 1 90); do
+            if curl -fsS http://localhost:4200/ > /dev/null && curl -fsS http://localhost:8091/products > /dev/null; then
+              exit 0
+            fi
+            sleep 5
+          done
+          docker compose -f docker-compose.prod.yml logs
+          exit 1
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -30,8 +56,34 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chrome, firefox]
+    env:
+      TOOLSHOP_BASE_URL: http://localhost:4200
+      SPRINT: sprint5
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: testsmith-io/practice-software-testing
+          path: .toolshop
+      - name: Start Toolshop
+        working-directory: .toolshop
+        run: |
+          docker compose -f docker-compose.prod.yml up -d mariadb laravel-api web angular-ui
+          for i in $(seq 1 60); do
+            if docker compose -f docker-compose.prod.yml exec -T laravel-api php artisan migrate:fresh --seed --force; then
+              break
+            fi
+            if [ "$i" -eq 60 ]; then exit 1; fi
+            sleep 5
+          done
+          for i in $(seq 1 90); do
+            if curl -fsS http://localhost:4200/ > /dev/null && curl -fsS http://localhost:8091/products > /dev/null; then
+              exit 0
+            fi
+            sleep 5
+          done
+          docker compose -f docker-compose.prod.yml logs
+          exit 1
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
