@@ -48,9 +48,16 @@ class CatalogPage(BasePage):
     def selected_sort(self):
         return self.retry(lambda: Select(self.visible(self.sort)).first_selected_option.get_attribute('value'))
 
-    def product_rows(self):
+    def sorted_rows(self, field, direction):
+        from decimal import Decimal
+        import re
         def read():
-            return [(card.find_element(*self.names).text, card.find_element(*ProductPage.price).text) for card in self.elements(self.cards)]
+            if field == 'name':
+                values = [name.casefold() for name in self.products()]
+            else:
+                prices = self.elements(test_id('product-price'))
+                values = [Decimal(re.sub(r'[^0-9.]', '', e.text)) for e in prices]
+            return values if values and values == sorted(values, reverse=direction == 'desc') else False
         return self.retry(read)
 
     def open_first(self):
