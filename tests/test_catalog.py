@@ -18,8 +18,10 @@ def test_product_list(catalog):
 def test_sort_products(catalog, order):
     catalog.visit()
     catalog.sort_by(order)
-    from selenium.webdriver.support.ui import Select
-    assert Select(catalog.visible(catalog.sort)).first_selected_option.get_attribute('value') == order
+    assert catalog.selected_sort() == order
+    field, direction = order.split(',')
+    rows = catalog.wait.until(lambda _: catalog.sorted_rows(field, direction))
+    assert rows
 
 
 @pytest.mark.smoke
@@ -28,7 +30,9 @@ def test_sort_products(catalog, order):
 def test_search(catalog, term):
     catalog.visit()
     catalog.search_for(term)
-    assert all(term.lower() in name.lower() for name in catalog.products())
+    names = catalog.products()
+    assert names
+    assert all(term.lower() in name.lower() for name in names)
 
 
 @pytest.mark.smoke
