@@ -91,7 +91,12 @@ class CartPage(BasePage):
         def update():
             element = self.visible(self.quantity)
             self.log.info('Update cart quantity to %s', value)
-            element.send_keys(Keys.CONTROL, 'a', Keys.NULL, str(value), Keys.TAB)
+            current = int(element.get_attribute('value'))
+            element.click()
+            key = Keys.ARROW_UP if value > current else Keys.ARROW_DOWN
+            for _ in range(abs(value - current)):
+                element.send_keys(key)
+            element.send_keys(Keys.TAB)
         self.retry(update)
 
     def next(self):
@@ -125,4 +130,5 @@ class CheckoutPage(BasePage):
         self.select(self.payment, 'cash-on-delivery')
         self.click(self.confirm)
         self.visible(self.success)
+        self.wait.until(lambda _: self.visible(self.confirm).text.strip().lower() == 'confirm')
         self.click(self.confirm)
