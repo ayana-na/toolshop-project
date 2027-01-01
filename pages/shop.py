@@ -87,8 +87,12 @@ class CartPage(BasePage):
         self.url_contains('/checkout')
 
     def change_quantity(self, value):
-        self.type(self.quantity, str(value))
-        self.tab(self.quantity)
+        from selenium.webdriver.common.keys import Keys
+        def update():
+            element = self.visible(self.quantity)
+            self.log.info('Update cart quantity to %s', value)
+            element.send_keys(Keys.CONTROL, 'a', Keys.NULL, str(value), Keys.TAB)
+        self.retry(update)
 
     def next(self):
         self.click(self.checkout)
