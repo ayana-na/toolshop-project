@@ -47,3 +47,9 @@ Sorting checks wait for the displayed values to be ordered.
 ## How I used AI
 
 AI helped review the checkout flow, catalog assertions and CI browser matrix. The checkout review identified the missing login step and the need to verify order confirmation. The catalog review identified empty search results and sorting assertions that only checked the selected option. The CI review identified the missing Chrome job. Record your three actual prompts and the changes you personally made before submission. Add screenshots of a passing report and a green CI run after verifying them.
+
+## API and test documentation
+
+Run `pytest -m api` for REST API checks. Set `TOOLSHOP_API_URL` to the API root (CI uses http://localhost:8091). The default is the public API. Full regression includes API checks.
+
+See [Test strategy](TEST_STRATEGY.md) and [Bug tracking](BUG_REPORTS.md). No confirmed product bugs are claimed. The CI run and downloadable reports provide execution evidence.
